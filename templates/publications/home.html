@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h2>Research Publications — Data Management</h2>
+  <p>Track, update, and report publications with ease.</p>
+  {% if user.is_authenticated %}
+    <p><a class="btn" href="{% url 'publications:my_publications' %}">Go to My Publications</a></p>
+  {% else %}
+    <p><a class="btn" href="{% url 'login' %}">Login</a></p>
+  {% endif %}
+</section>
+{% endblock %}

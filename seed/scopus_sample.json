@@ -1,0 +1,13 @@
+[
+  {
+    "staff_id":"MAHE001",
+    "title":"Scopus Imported Paper",
+    "abstract":"Sample abstract from Scopus.",
+    "journal":"International Journal of Samples",
+    "scopus_id":"SC-999",
+    "orcid":"0000-0002-1825-0097",
+    "DOI":"10.5555/scopus999",
+    "published_date":"2024-05-20",
+    "authors":["Alice Faculty","Carol Researcher"]
+  }
+]

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Add Publication{% endblock %}
+{% block content %}
+<h2>Add New Publication</h2>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  
+  <fieldset>
+    <legend>Publication Details</legend>
+    
+    <div class="form-group">
+      <label for="{{ form.publication_title.id_for_label }}">Title*</label>
+      {{ form.publication_title }}
+      {% if form.publication_title.errors %}
+        <div class="error">{{ form.publication_title.errors }}</div>
+      {% endif %}
+    </div>
+    
+    <div class="form-group">
+      <label for="{{ form.publication_abstract.id_for_label }}">Abstract</label>
+      {{ form.publication_abstract }}
+      {% if form.publication_abstract.errors %}
+        <div class="error">{{ form.publication_abstract.errors }}</div>
+      {% endif %}
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="{{ form.journal.id_for_label }}">Journal</label>
+        {{ form.journal }}
+        {% if form.journal.errors %}
+          <div class="error">{{ form.journal.errors }}</div>
+        {% endif %}
+      </div>
+      
+      <div class="form-group">
+        <label for="{{ form.published_date.id_for_label }}">Published Date*</label>
+        {{ form.published_date }}
+        {% if form.published_date.errors %}
+          <div class="error">{{ form.published_date.errors }}</div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="{{ form.DOI.id_for_label }}">DOI</label>
+        {{ form.DOI }}
+        {% if form.DOI.errors %}
+          <div class="error">{{ form.DOI.errors }}</div>
+        {% endif %}
+      </div>
+      
+      <div class="form-group">
+        <label for="{{ form.quartile.id_for_label }}">Quartile</label>
+        {{ form.quartile }}
+        {% if form.quartile.errors %}
+          <div class="error">{{ form.quartile.errors }}</div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="{{ form.scopus_id.id_for_label }}">Scopus ID</label>
+        {{ form.scopus_id }}
+        {% if form.scopus_id.errors %}
+          <div class="error">{{ form.scopus_id.errors }}</div>
+        {% endif %}
+      </div>
+      
+      <div class="form-group">
+        <label for="{{ form.orcid.id_for_label }}">ORCID</label>
+        {{ form.orcid }}
+        {% if form.orcid.errors %}
+          <div class="error">{{ form.orcid.errors }}</div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <fieldset class="checkbox-group">
+        <legend>Indexing</legend>
+        <label>{{ form.is_indexed_in_WOS }} Web of Science</label>
+        <label>{{ form.is_indexed_in_scopus }} Scopus</label>
+        <label>{{ form.is_indexed_in_SCI }} SCI</label>
+        <label>{{ form.is_indexed_in_SCIE }} SCIE</label>
+      </fieldset>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Authors</legend>
+    {{ formset.management_form }}
+    <div id="author-forms">
+      {% for form in formset %}
+        <div class="author-form">
+          {{ form.id }}
+          <div class="form-row">
+            <div class="form-group">
+              <label>Author Name</label>
+              {{ form.author_name }}
+              {% if form.author_name.errors %}
+                <div class="error">{{ form.author_name.errors }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group checkbox-group">
+              <label>{{ form.is_first_author }} First Author</label>
+              <label>{{ form.is_corresponding_author }} Corresponding Author</label>
+            </div>
+            {% if form.DELETE %}
+              <div class="form-group">
+                <label>{{ form.DELETE }} Remove</label>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <button type="button" id="add-author" class="btn-secondary">Add Another Author</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Attachment (Optional)</legend>
+    <div class="form-group">
+      <label for="{{ aform.attachment_type.id_for_label }}">Type</label>
+      {{ aform.attachment_type }}
+    </div>
+    <div class="form-group">
+      <label for="{{ aform.file.id_for_label }}">File (Max {{ max_kb }}KB)</label>
+      {{ aform.file }}
+      {% if aform.file.errors %}
+        <div class="error">{{ aform.file.errors }}</div>
+      {% endif %}
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <button type="submit" class="btn">Add Publication</button>
+    <a href="{% url 'publications:my_publications' %}" class="btn-secondary">Cancel</a>
+  </div>
+</form>
+
+<script>
+document.getElementById('add-author').addEventListener('click', function() {
+    const formCount = document.getElementById('id_authors-TOTAL_FORMS');
+    const newIndex = parseInt(formCount.value);
+    const template = document.querySelector('.author-form').cloneNode(true);
+    
+    // Update form indices
+    template.innerHTML = template.innerHTML.replace(/-\d+-/g, `-${newIndex}-`);
+    template.innerHTML = template.innerHTML.replace(/authors-\d+-/g, `authors-${newIndex}-`);
+    
+    // Clear values
+    template.querySelectorAll('input').forEach(input => {
+        if (input.type !== 'hidden' && input.type !== 'checkbox') {
+            input.value = '';
+        }
+        if (input.type === 'checkbox') {
+            input.checked = false;
+        }
+    });
+    
+    document.getElementById('author-forms').appendChild(template);
+    formCount.value = newIndex + 1;
+});
+</script>
+{% endblock %}

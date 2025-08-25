@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}View Publication{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>{{ pub.publication_title }}</h2>
+  {% if user.is_authenticated and user.staff_profile == pub.staff %}
+    <div class="action-buttons">
+      <a href="{% url 'publications:edit_publication' pub.pk %}" class="btn">Edit</a>
+      <a href="{% url 'publications:delete_publication' pub.pk %}" class="btn-danger">Delete</a>
+    </div>
+  {% endif %}
+</div>
+{% if pub.publication_abstract %}
+<div class="publication-abstract">
+  <h3>Abstract</h3>
+  <p>{{ pub.publication_abstract }}</p>
+</div>
+{% endif %}
+
+<div class="publication-details">
+  <p><strong>Journal:</strong> {{ pub.journal|default:"—" }}</p>
+  <p><strong>DOI:</strong> {{ pub.DOI|default:"—" }}</p>
+  <p><strong>Published:</strong> {{ pub.published_date }}</p>
+  <p><strong>Quartile:</strong> {{ pub.quartile|default:"—" }}</p>
+  {% if pub.scopus_id %}<p><strong>Scopus ID:</strong> {{ pub.scopus_id }}</p>{% endif %}
+  {% if pub.orcid %}<p><strong>ORCID:</strong> {{ pub.orcid }}</p>{% endif %}
+  <p><strong>Indexed:</strong> WOS {{ pub.is_indexed_in_WOS|yesno:"✓,—" }}, Scopus {{ pub.is_indexed_in_scopus|yesno:"✓,—" }}, SCI {{ pub.is_indexed_in_SCI|yesno:"✓,—" }}, SCIE {{ pub.is_indexed_in_SCIE|yesno:"✓,—" }}</p>
+</div>
+
+<h3>Authors</h3>
+<ul>
+  {% for a in pub.authors.all %}
+    <li>{{ a.author_name }}{% if a.is_first_author %} — <em>First Author</em>{% endif %}{% if a.is_corresponding_author %} — <em>Corresponding</em>{% endif %}</li>
+  {% empty %}<li>No authors</li>{% endfor %}
+</ul>
+
+<h3>Attachments</h3>
+<ul>
+  {% for a in pub.attachments.all %}
+    <li><a href="{{ a.file.url }}" target="_blank">Download</a>
+      {% if user.is_authenticated and user.staff_profile == pub.staff %}
+      — <a href="{% url 'publications:delete_attachment' a.id %}">Delete</a>
+      {% endif %}
+    </li>
+  {% empty %}<li>No attachments</li>{% endfor %}
+</ul>
+{% endblock %}

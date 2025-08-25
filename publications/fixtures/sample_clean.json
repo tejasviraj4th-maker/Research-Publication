@@ -1,0 +1,8 @@
+[
+  {"model":"publications.school","pk":1,"fields":{"name":"MIT Manipal"}},
+  {"model":"publications.department","pk":1,"fields":{"school":1,"name":"CSE"}},
+  {"model":"publications.staff","pk":"MAHE001","fields":{"user": null,"staff_type":"TEACHING","academic_rank_id":"AR1","first_name":"Alice","last_name":"Faculty","email":"alice@example.com","mobile":"9999999999","cabin_location":"Block A","examduty_workload":5,"school":1,"department":1}},
+  {"model":"publications.publication","pk":1,"fields":{"scopus_id":"SC123","orcid":"ORCID-0000","staff":"MAHE001","publication_title":"A Study on Something","publication_abstract":"Abstract text...","published_date":"2024-01-15","journal":"Journal of Stuff","DOI":"10.1000/xyz123","quartile":"Q2","is_indexed_in_WOS":true,"is_indexed_in_scopus":true,"is_indexed_in_SCI":false,"is_indexed_in_SCIE":true}},
+  {"model":"publications.author","pk":1,"fields":{"publication":1,"author_name":"Alice Faculty","is_first_author":true,"is_corresponding_author":true}},
+  {"model":"publications.author","pk":2,"fields":{"publication":1,"author_name":"Bob Coauthor","is_first_author":false,"is_corresponding_author":false}}
+]

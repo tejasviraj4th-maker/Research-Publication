@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Publications{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>My Publications</h2>
+  <a href="{% url 'publications:add_publication' %}" class="btn">Add New Publication</a>
+</div>
+
+<form method="get" class="searchbar">
+  <input type="text" name="q" placeholder="Search title/DOI/journal" value="{{ q }}"/>
+  <button type="submit">Search</button>
+</form>
+<ul class="card-list">
+  {% for p in pubs %}
+  <li class="card">
+    <h3><a href="{% url 'publications:view_publication' p.id %}">{{ p.publication_title }}</a></h3>
+    <p><strong>Journal:</strong> {{ p.journal|default:"—" }}</p>
+    <p><strong>DOI:</strong> {{ p.DOI|default:"—" }}</p>
+    <p><strong>Quartile:</strong> {{ p.quartile|default:"—" }}</p>
+    <div class="card-actions">
+      <a class="btn" href="{% url 'publications:edit_publication' p.id %}">Edit</a>
+      <a class="btn-danger" href="{% url 'publications:delete_publication' p.id %}">Delete</a>
+    </div>
+  </li>
+  {% empty %}
+  <li>No publications yet.</li>
+  {% endfor %}
+</ul>
+{% include "publications/pagination.html" with page=pubs %}
+{% endblock %}
